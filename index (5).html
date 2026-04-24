@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LeadJeatt - Мэргэжлийн Вэб Дизайн</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{--gold:#C9A84C;--gold2:#e8c96a;--dark:#111111;--white:#ffffff;--offwhite:#f5f3ee;}
+html{scroll-behavior:smooth;}
+body{font-family:'Inter',sans-serif;background:#fff;color:#111;}
+
+/* NAV */
+nav{background:#111;display:flex;justify-content:space-between;align-items:center;padding:1rem 2rem;position:sticky;top:0;z-index:100;}
+.logo{font-family:'Playfair Display',serif;font-weight:900;font-size:1.4rem;color:#C9A84C;letter-spacing:1px;text-decoration:none;}
+.nav-links{display:flex;gap:2rem;}
+.nav-links a{color:#ccc;font-size:14px;text-decoration:none;cursor:pointer;transition:color 0.2s;font-weight:500;}
+.nav-links a:hover{color:#C9A84C;}
+.nav-cta{background:#C9A84C;color:#111;padding:9px 20px;border-radius:6px;font-size:14px;border:none;cursor:pointer;font-weight:700;font-family:'Inter',sans-serif;transition:background 0.2s;}
+.nav-cta:hover{background:#e8c96a;}
+@media(max-width:600px){.nav-links{display:none;}}
+
+/* HERO */
+.hero{background:#111;padding:6rem 2rem 5rem;text-align:center;}
+.badge{display:inline-block;border:1px solid #C9A84C;color:#C9A84C;font-size:12px;font-weight:600;padding:5px 16px;border-radius:20px;margin-bottom:1.5rem;letter-spacing:1px;text-transform:uppercase;}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3.4rem);font-weight:900;color:#fff;line-height:1.1;letter-spacing:-1px;margin-bottom:1.2rem;}
+.hero h1 em{color:#C9A84C;font-style:normal;}
+.hero p{font-size:1rem;color:#aaa;max-width:520px;margin:0 auto 2rem;line-height:1.7;}
+.hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+.btn-gold{background:#C9A84C;color:#111;padding:13px 28px;border-radius:6px;font-size:15px;border:none;cursor:pointer;font-weight:700;font-family:'Inter',sans-serif;transition:background 0.2s;}
+.btn-gold:hover{background:#e8c96a;}
+.btn-outline{background:transparent;color:#C9A84C;padding:13px 28px;border-radius:6px;font-size:15px;border:1px solid #C9A84C;cursor:pointer;font-weight:600;font-family:'Inter',sans-serif;transition:all 0.2s;text-decoration:none;display:inline-block;}
+.btn-outline:hover{background:#C9A84C;color:#111;}
+
+/* STATS */
+.stats{display:flex;justify-content:center;gap:0;background:#C9A84C;flex-wrap:wrap;}
+.stat{text-align:center;padding:1.5rem 2.5rem;border-right:1px solid rgba(17,17,17,0.2);}
+.stat:last-child{border-right:none;}
+.stat-num{font-family:'Playfair Display',serif;font-size:2rem;font-weight:900;color:#111;}
+.stat-label{font-size:12px;color:#333;margin-top:2px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;}
+
+/* SECTIONS */
+.section{padding:5rem 2rem;max-width:960px;margin:0 auto;}
+.section-label{font-size:11px;font-weight:700;color:#C9A84C;text-transform:uppercase;letter-spacing:2px;margin-bottom:0.5rem;}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(1.6rem,3vw,2.4rem);font-weight:900;color:#111;margin-bottom:0.7rem;}
+.section-sub{font-size:0.95rem;color:#666;margin-bottom:2.5rem;max-width:500px;line-height:1.7;}
+
+/* SERVICES */
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;}
+.service-card{background:#111;border-radius:10px;padding:1.5rem;border:1px solid #222;transition:border-color 0.2s;}
+.service-card:hover{border-color:#C9A84C;}
+.service-icon{width:42px;height:42px;border-radius:8px;background:#1a1a1a;border:1px solid #333;display:flex;align-items:center;justify-content:center;margin-bottom:1rem;}
+.service-icon svg{width:20px;height:20px;stroke:#C9A84C;fill:none;stroke-width:2;}
+.service-card h3{font-size:0.95rem;font-weight:700;color:#fff;margin-bottom:6px;}
+.service-card p{font-size:13px;color:#888;line-height:1.6;}
+
+/* PROCESS */
+.process-section{padding:5rem 2rem;background:#f5f3ee;}
+.process-inner{max-width:960px;margin:0 auto;}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0;margin-top:2rem;}
+.step{padding:1.5rem;border-right:1px solid #ddd;background:#fff;}
+.step:last-child{border-right:none;}
+.step-num{font-family:'Playfair Display',serif;font-size:2.5rem;font-weight:900;color:#C9A84C;opacity:0.5;line-height:1;}
+.step h4{font-size:0.9rem;font-weight:700;color:#111;margin:0.4rem 0;}
+.step p{font-size:13px;color:#666;line-height:1.5;}
+
+/* PRICING */
+.pricing-section{padding:5rem 2rem;max-width:960px;margin:0 auto;}
+.pricing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;}
+.plan{background:#fff;border:1px solid #ddd;border-radius:10px;padding:1.6rem;}
+.plan.featured{border:2px solid #C9A84C;background:#fffdf5;}
+.plan-badge{background:#C9A84C;color:#111;font-size:11px;padding:3px 12px;border-radius:20px;display:inline-block;margin-bottom:0.8rem;font-weight:700;}
+.plan h3{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:#111;margin-bottom:4px;}
+.plan-price{font-family:'Playfair Display',serif;font-size:2rem;font-weight:900;color:#111;margin:0.5rem 0;}
+.plan-price span{font-size:0.85rem;font-weight:400;color:#888;font-family:'Inter',sans-serif;}
+.plan > p{font-size:13px;color:#666;margin-bottom:1rem;line-height:1.5;}
+.plan ul{list-style:none;margin-bottom:1.2rem;}
+.plan ul li{font-size:13px;color:#555;padding:4px 0;display:flex;align-items:center;gap:8px;}
+.plan ul li::before{content:'';width:6px;height:6px;border-radius:50%;background:#C9A84C;flex-shrink:0;}
+.plan-btn{width:100%;padding:11px;border-radius:6px;font-size:14px;cursor:pointer;font-family:'Inter',sans-serif;font-weight:600;border:1px solid #ddd;background:transparent;color:#111;transition:all 0.2s;}
+.plan-btn:hover{border-color:#C9A84C;color:#C9A84C;}
+.plan.featured .plan-btn{background:#C9A84C;color:#111;border-color:#C9A84C;}
+.plan.featured .plan-btn:hover{background:#e8c96a;}
+
+/* CONTACT */
+.contact-section{background:#111;padding:5rem 2rem;}
+.contact-inner{max-width:680px;margin:0 auto;text-align:center;}
+.contact-inner .section-title{color:#fff;}
+.contact-inner .section-sub{color:#aaa;margin:0 auto 2rem;}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;}
+.contact-grid input,.contact-full{width:100%;padding:12px 14px;border-radius:6px;border:1px solid #333;background:#1a1a1a;color:#fff;font-size:14px;font-family:'Inter',sans-serif;outline:none;}
+.contact-grid input:focus,.contact-full:focus{border-color:#C9A84C;}
+.contact-grid input::placeholder,.contact-full::placeholder{color:#555;}
+.contact-full{margin-bottom:12px;resize:vertical;min-height:100px;}
+.contact-submit{width:100%;background:#C9A84C;color:#111;padding:14px;border-radius:6px;border:none;font-size:15px;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;transition:background 0.2s;}
+.contact-submit:hover{background:#e8c96a;}
+.success-msg{display:none;background:#1a1a1a;border:1px solid #C9A84C;border-radius:8px;padding:1rem;margin-top:12px;color:#C9A84C;font-weight:600;font-size:14px;}
+.contact-info{display:flex;justify-content:center;gap:2rem;margin-top:2rem;flex-wrap:wrap;}
+.contact-info a{color:#C9A84C;text-decoration:none;font-size:14px;display:flex;align-items:center;gap:6px;}
+.contact-info a:hover{color:#e8c96a;}
+.contact-info svg{flex-shrink:0;}
+
+/* FOOTER */
+footer{background:#0a0a0a;padding:1.5rem 2rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;border-top:1px solid #222;}
+.footer-logo{font-family:'Playfair Display',serif;font-weight:900;font-size:1.1rem;color:#C9A84C;}
+footer p{font-size:12px;color:#555;}
+
+/* MODAL */
+.modal-overlay{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.75);z-index:999;justify-content:center;align-items:center;}
+.modal-overlay.active{display:flex;}
+.modal{background:#fff;border-radius:12px;padding:2rem;max-width:440px;width:90%;position:relative;}
+.modal h3{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:900;color:#111;margin-bottom:0.4rem;}
+.modal p{font-size:14px;color:#666;margin-bottom:1.2rem;line-height:1.6;}
+.modal input,.modal textarea{width:100%;padding:11px 13px;border-radius:6px;border:1px solid #ddd;font-size:14px;font-family:'Inter',sans-serif;margin-bottom:10px;color:#111;outline:none;}
+.modal input:focus,.modal textarea:focus{border-color:#C9A84C;}
+.modal textarea{min-height:90px;resize:vertical;}
+.modal-submit{width:100%;background:#C9A84C;color:#111;padding:13px;border-radius:6px;border:none;font-size:15px;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;transition:background 0.2s;}
+.modal-submit:hover{background:#e8c96a;}
+.modal-close{position:absolute;top:14px;right:18px;background:none;border:none;font-size:22px;cursor:pointer;color:#aaa;line-height:1;}
+.modal-close:hover{color:#111;}
+.modal-success{display:none;margin-top:10px;color:#C9A84C;font-size:14px;font-weight:600;text-align:center;}
+</style>
+</head>
+<body>
+
+<!-- QUOTE MODAL -->
+<div class="modal-overlay" id="quoteModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('quoteModal')">&times;</button>
+    <h3>Үнэгүй санал авах</h3>
+    <p>Мэдээллээ үлдээгээрэй, 24 цагийн дотор холбогдоно.</p>
+    <input type="text" placeholder="Таны нэр *" id="q-name" />
+    <input type="email" placeholder="Имэйл хаяг *" id="q-email" />
+    <input type="tel" placeholder="Утасны дугаар" id="q-phone" />
+    <textarea placeholder="Төслийнхөө талаар бичнэ үү..."></textarea>
+    <button class="modal-submit" onclick="submitQuote()">Илгээх</button>
+    <div class="modal-success" id="quote-success">Амжилттай илгээгдлээ! Удахгүй холбогдоно.</div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a class="logo" href="#top">LeadJeatt</a>
+  <div class="nav-links">
+    <a href="#services">Үйлчилгээ</a>
+    <a href="#process">Үйл явц</a>
+    <a href="#pricing">Үнэ</a>
+    <a href="#contact">Холбоо барих</a>
+  </div>
+  <button class="nav-cta" onclick="openModal('quoteModal')">Үнийн санал авах</button>
+</nav>
+
+<!-- HERO -->
+<div class="hero" id="top">
+  <div class="badge">Мэргэжлийн Вэб Дизайн &amp; Хөгжүүлэлт</div>
+  <h1>Таны бизнесийг <em>өсгөх вэбсайт</em> бид бүтээнэ</h1>
+  <p>Зочдыг хэрэглэгч болгодог хурдан, гоёмсог вэбсайтууд. Нүүр хуудаснаас онлайн дэлгүүр хүртэл — бид бүхнийг шийдэнэ.</p>
+  <div class="hero-btns">
+    <button class="btn-gold" onclick="openModal('quoteModal')">Төслөө эхлүүлэх</button>
+    <a class="btn-outline" href="#services">Бидний үйлчилгээ</a>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat"><div class="stat-num">50+</div><div class="stat-label">Хүргэсэн төсөл</div></div>
+  <div class="stat"><div class="stat-num">48ц</div><div class="stat-label">Анхны загвар</div></div>
+  <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Сэтгэл ханамж</div></div>
+  <div class="stat"><div class="stat-num">5&#9733;</div><div class="stat-label">Дундаж үнэлгээ</div></div>
+</div>
+
+<!-- SERVICES -->
+<div class="section" id="services">
+  <div class="section-label">Бидний санал болгох зүйл</div>
+  <h2 class="section-title">Хэрэгцээ бүрт зориулсан үйлчилгээ</h2>
+  <p class="section-sub">Эхлэгч ч бай, өргөжиж буй ч бай — бид танд тохирох шийдлийг санал болгоно.</p>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/></svg></div>
+      <h3>Нүүр хуудас</h3>
+      <p>Хөрвөлтөд суурилсан нэг хуудасны сайт. Бүтээгдэхүүн, үйлчилгээгээ сурталчлахад тохиромжтой.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M3 3h18v18H3zM9 3v18M15 3v18M3 9h18M3 15h18"/></svg></div>
+      <h3>Бизнесийн вэбсайт</h3>
+      <p>Тухай, үйлчилгээ, блог, холбоо барих хуудас бүхий бүрэн олон хуудасны сайт.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18M16 10a4 4 0 01-8 0"/></svg></div>
+      <h3>Онлайн дэлгүүр</h3>
+      <p>Бүтээгдэхүүн, сагс, төлбөр хийх системтэй бүрэн e-commerce сайт.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 010 20M12 2a15.3 15.3 0 000 20"/></svg></div>
+      <h3>SEO &amp; хурд</h3>
+      <p>Google-д өндөр эрэмбэлэгдэх, бүх төхөөрөмж дээр хурдан ажиллахаар оновчлоно.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+      <h3>Засвар үйлчилгээ</h3>
+      <p>Сайтыг аюулгүй, шинэчлэгдсэн байлгах сарын тогтмол хяналт.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
+      <h3>Дизайн шинэчлэл</h3>
+      <p>Хуучин сайтыг орчин үеийн, мэргэжлийн шинэ дизайнаар сэргээнэ.</p>
+    </div>
+  </div>
+</div>
+
+<!-- PROCESS -->
+<div class="process-section" id="process">
+  <div class="process-inner">
+    <div class="section-label">Яаж ажилладаг вэ</div>
+    <h2 class="section-title">4 алхамаар санаанаас амьд сайт болтол</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <h4>Танилцах уулзалт</h4>
+        <p>Бизнес, зорилго, үзэгчдийн талаар ярилцана.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <h4>Дизайны загвар</h4>
+        <p>48 цагийн дотор анхны харааны загварыг хүргэнэ.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <h4>Бүтээх &amp; хянах</h4>
+        <p>Сайтыг кодлож, таны санал хүсэлтээр боловсруулна.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <h4>Нээлтийн өдөр</h4>
+        <p>Сайт амьдарна. Техникийн бүх тохиргоог бид хариуцна.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PRICING -->
+<div class="pricing-section" id="pricing">
+  <div class="section-label">Үнэ тариф</div>
+  <h2 class="section-title">Тодорхой, ил тод үнэ</h2>
+  <p class="section-sub">Нуугдмал төлбөргүй. Төсөлдөө тохирох багцыг сонгоорой.</p>
+  <div class="pricing-grid">
+    <div class="plan">
+      <h3>Эхлэгч</h3>
+      <div class="plan-price">$499<span> нэг удаа</span></div>
+      <p>Цэвэрхэн онлайн хаяг хэрэгтэй жижиг бизнес, фрилансерт.</p>
+      <ul>
+        <li>3 хүртэл хуудас</li>
+        <li>Мобайл дэлгэцэд тохирсон</li>
+        <li>Холбоо барих маягт</li>
+        <li>1 удаа засварлах</li>
+      </ul>
+      <button class="plan-btn" onclick="openModal('quoteModal')">Эхлэх</button>
+    </div>
+    <div class="plan featured">
+      <div class="plan-badge">Хамгийн их сонгогддог</div>
+      <h3>Бизнес</h3>
+      <div class="plan-price">$999<span> нэг удаа</span></div>
+      <p>Бүрэн вэбсайт хэрэгтэй өсч буй бизнесүүдэд.</p>
+      <ul>
+        <li>8 хүртэл хуудас</li>
+        <li>SEO оновчлол</li>
+        <li>Блог тохиргоо</li>
+        <li>3 удаа засварлах</li>
+        <li>1 сарын дэмжлэг</li>
+      </ul>
+      <button class="plan-btn" onclick="openModal('quoteModal')">Эхлэх</button>
+    </div>
+    <div class="plan">
+      <h3>Онлайн дэлгүүр</h3>
+      <div class="plan-price">$1,799<span> нэг удаа</span></div>
+      <p>Онлайнаар шууд зарж эхлэхэд бүх зүйлтэй.</p>
+      <ul>
+        <li>Хязгааргүй бүтээгдэхүүн</li>
+        <li>Төлбөр хийх систем</li>
+        <li>Захиалга удирдлага</li>
+        <li>3 сарын дэмжлэг</li>
+      </ul>
+      <button class="plan-btn" onclick="openModal('quoteModal')">Эхлэх</button>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div class="contact-section" id="contact">
+  <div class="contact-inner">
+    <div class="section-label">Холбоо барих</div>
+    <h2 class="section-title">Вэбсайтаа бүтээхэд бэлэн үү?</h2>
+    <p class="section-sub">Төслийнхөө талаар бидэнд хэлээрэй, 24 цагийн дотор үнэгүй үнийн санал хүргэнэ.</p>
+    <form id="contact-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+    <div class="contact-grid">
+      <input type="text" name="name" placeholder="Таны нэр *" id="c-name" required />
+      <input type="email" name="email" placeholder="Имэйл хаяг *" id="c-email" required />
+    </div>
+    <textarea class="contact-full" name="message" placeholder="Төслийнхөө талаар бичнэ үү..." id="c-msg"></textarea>
+    <button type="submit" class="contact-submit" id="contact-btn">Үнэгүй санал авах &rarr;</button>
+    <div class="success-msg" id="contact-success">&#10003; Амжилттай илгээгдлээ! 24 цагийн дотор холбогдоно.</div>
+    <div class="success-msg" id="contact-error" style="color:#e25;border-color:#e25;">&#10007; Алдаа гарлаа. Дахин оролдоно уу эсвэл LeadJeatt@gmail.com руу шууд бичнэ үү.</div>
+    </form>
+    <div class="contact-info">
+      <a href="tel:+97690862010">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.01 1.18 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/></svg>
+        +976 9086 2010
+      </a>
+      <a href="mailto:LeadJeatt@gmail.com">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        LeadJeatt@gmail.com
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">LeadJeatt</div>
+  <p>&copy; 2026 LeadJeatt. Бүх эрх хуулиар хамгаалагдсан.</p>
+  <p style="color:#C9A84C;font-size:12px;">LeadJeatt@gmail.com</p>
+</footer>
+
+<script>
+function openModal(id){document.getElementById(id).classList.add('active');}
+function closeModal(id){document.getElementById(id).classList.remove('active');}
+document.getElementById('quoteModal').addEventListener('click',function(e){if(e.target===this)closeModal('quoteModal');});
+function submitQuote(){
+  var name=document.getElementById('q-name').value.trim();
+  var email=document.getElementById('q-email').value.trim();
+  if(!name||!email){alert('Нэр болон имэйлээ оруулна уу.');return;}
+  document.getElementById('quote-success').style.display='block';
+  setTimeout(function(){closeModal('quoteModal');document.getElementById('quote-success').style.display='none';},2500);
+}
+var contactForm=document.getElementById('contact-form');
+if(contactForm){
+  contactForm.addEventListener('submit',async function(e){
+    e.preventDefault();
+    var btn=document.getElementById('contact-btn');
+    btn.textContent='Илгээж байна...';
+    btn.disabled=true;
+    var data=new FormData(contactForm);
+    try{
+      var res=await fetch(contactForm.action,{method:'POST',body:data,headers:{'Accept':'application/json'}});
+      if(res.ok){
+        document.getElementById('contact-success').style.display='block';
+        contactForm.reset();
+        setTimeout(function(){document.getElementById('contact-success').style.display='none';},5000);
+      } else {
+        document.getElementById('contact-error').style.display='block';
+        setTimeout(function(){document.getElementById('contact-error').style.display='none';},5000);
+      }
+    } catch(err){
+      document.getElementById('contact-error').style.display='block';
+      setTimeout(function(){document.getElementById('contact-error').style.display='none';},5000);
+    }
+    btn.textContent='Үнэгүй санал авах →';
+    btn.disabled=false;
+  });
+}
+</script>
+</body>
+</html>
